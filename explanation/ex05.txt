@@ -1,0 +1,88 @@
+EXERCISE 05: First standalone program python
+=====================================
+
+⚠️ NEW RULES START FROM THIS EXERCISE:
+- Must use functions (no global code)
+- Must have main() with if __name__ == "__main__":
+- All functions need docstrings
+- Code must pass flake8
+- Must catch all exceptions
+
+GOAL:
+- Analyze text and count different character types
+- Count: uppercase, lowercase, punctuation, spaces, digits
+- Handle multiple argument scenarios
+- Prompt user for input if no argument provided
+
+MAIN CONCEPT:
+- Python program structure (main function)
+- String analysis using built-in methods
+- String module for punctuation
+- User input handling
+- Exception handling with try-except
+
+CODE BREAKDOWN:
+
+1. Required structure (NEW RULE):
+   def main():
+       """Docstring - explains what function does"""
+       # Your code here
+
+   if __name__ == "__main__":
+       main()
+
+   - When run directly: __name__ = "__main__" → runs main()
+   - When imported: __name__ = module name → doesn't run main()
+
+2. Docstrings (REQUIRED):
+   """
+   Analyzes text and counts different character types.
+   """
+   - Required for ALL functions
+   - Explains what the function does
+
+3. Character counting logic:
+   for char in text:
+       if char.isupper():        # A-Z
+           upper_count += 1
+       elif char.islower():      # a-z
+           lower_count += 1
+       elif char in string.punctuation:  # !"#$%&'()*+,...
+           punct_count += 1
+       elif char.isspace():      # space, tab, newline
+           space_count += 1
+       elif char.isdigit():      # 0-9
+           digit_count += 1
+
+4. Built-in string methods:
+   - .isupper() - checks if uppercase letter
+   - .islower() - checks if lowercase letter
+   - .isspace() - checks if whitespace (space, tab, newline)
+   - .isdigit() - checks if digit
+
+5. string.punctuation:
+   - Contains: !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
+   - All standard punctuation marks
+
+6. User input handling:
+   if len(sys.argv) == 1:
+       print("What is the text to count?")
+       text = sys.stdin.readline()
+
+   - sys.stdin.readline() reads one line from user
+   - Includes newline character (\n) in the text
+
+7. Exception handling:
+   try:
+       # Code that might raise error
+   except AssertionError as e:
+       print(f"AssertionError: {e}")
+
+EXPECTED OUTPUT:
+python building.py "Python 3.0..."
+The text contains 171 characters:
+2 upper letters
+121 lower letters
+7 punctuation marks
+26 spaces
+15 digits

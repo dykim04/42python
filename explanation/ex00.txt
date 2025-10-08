@@ -1,0 +1,57 @@
+EXERCISE 00: First python script
+=====================================
+
+GOAL:
+- Modify 4 different data structures (list, tuple, set, dict)
+- Change their values to specific greetings
+- Understand the difference between mutable and immutable types
+- Learn how to modify each data structure
+
+MAIN CONCEPT:
+- Python data structures: list, tuple, set, dictionary
+- Mutable vs Immutable types
+- How to modify each type correctly
+- Index access, reassignment, add/remove operations
+
+CODE BREAKDOWN:
+
+1. List - Mutable (can be modified):
+   ft_list[1] = "World!"
+
+   - Access by index: ft_list[1]
+   - Directly modify the value at that index
+   - Lists are mutable, so this works
+
+2. Tuple - Immutable (cannot be modified):
+   ft_tuple = ("Hello", "France!")
+
+   - Cannot modify tuple elements directly
+   - Must create and assign a new tuple
+   - Tuples are immutable for data integrity
+
+3. Set - Unordered collection:
+   ft_set.remove("tutu!")
+   ft_set.add("Paris!")
+
+   - Sets don't have indices (unordered)
+   - Remove old value with .remove()
+   - Add new value with .add()
+   - Sets only store unique values
+
+4. Dictionary - Mutable key-value pairs:
+   ft_dict["Hello"] = "42Paris!"
+
+   - Access by key: ft_dict["Hello"]
+   - Modify value associated with that key
+   - Dictionaries are mutable
+
+KEY CONCEPTS:
+- Mutable types: list, set, dict (can be modified)
+- Immutable types: tuple (must reassign)
+- Different modification methods for each type
+
+EXPECTED OUTPUT:
+['Hello', 'World!']
+('Hello', 'France!')
+{'Hello', 'Paris!'}
+{'Hello': '42Paris!'}

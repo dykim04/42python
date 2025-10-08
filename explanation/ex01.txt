@@ -1,0 +1,45 @@
+EXERCISE 01: First use of package
+=====================================
+
+GOAL:
+- Format and display the current date/time in two specific formats
+- Get Unix timestamp (seconds since epoch - Jan 1, 1970)
+- Display with comma formatting and scientific notation
+- Display current date as "Month Day Year"
+
+MAIN CONCEPT:
+- Using Python's time and datetime libraries
+- String formatting with f-strings
+- Format specifiers (comma separator, scientific notation)
+- Date formatting with strftime
+
+CODE BREAKDOWN:
+
+1. import time
+   - Library to get Unix timestamp
+
+2. from datetime import datetime
+   - Library to format dates
+
+3. current_time = time.time()
+   - Gets current time as float (seconds since Jan 1, 1970)
+   - Example: 1759931132.4316
+
+4. f"{current_time:,.4f}"
+   - :, = comma separator for thousands
+   - .4f = 4 decimal places
+   - Result: "1,759,931,132.4316"
+
+5. f"{current_time:.2e}"
+   - .2e = 2 decimal places in scientific notation
+   - Result: "1.76e+09"
+
+6. datetime.now().strftime("%b %d %Y")
+   - %b = Abbreviated month (Oct)
+   - %d = Day (08)
+   - %Y = 4-digit year (2025)
+   - Result: "Oct 08 2025"
+
+EXPECTED OUTPUT:
+Seconds since January 1, 1970: 1,759,931,132.4316 or 1.76e+09 in scientific notation
+Oct 08 2025

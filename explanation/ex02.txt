@@ -1,0 +1,51 @@
+EXERCISE 02: First function python
+=====================================
+
+GOAL:
+- Create a function that prints object types
+- Different output format for different types
+- Always return 42
+- Running the file alone should do nothing
+
+MAIN CONCEPT:
+- Using type() to get object types
+- Conditional logic (if/elif/else)
+- Type checking and comparison
+- Function return values
+- Module execution vs import
+
+CODE BREAKDOWN:
+
+1. def all_thing_is_obj(object: any) -> int:
+   - Function that takes any object type
+   - Returns integer (42)
+
+2. obj_type = type(object)
+   - Gets the type of the object
+   - Example: type([1, 2]) returns <class 'list'>
+
+3. Conditional checks for each type:
+
+   if obj_type == list:
+       print(f"List : {obj_type}")
+
+   - For list/tuple/set/dict: prints "TypeName : <class 'type'>"
+   - For strings: prints "{object} is in the kitchen : <class 'str'>"
+   - For others: prints "Type not found"
+
+4. return 42
+   - Always returns 42, regardless of input
+
+5. No main execution code
+   - File runs silently when executed alone
+   - Only works when imported and called
+
+EXPECTED OUTPUT:
+List : <class 'list'>
+Tuple : <class 'tuple'>
+Set : <class 'set'>
+Dict : <class 'dict'>
+Brian is in the kitchen : <class 'str'>
+Toto is in the kitchen : <class 'str'>
+Type not found
+42

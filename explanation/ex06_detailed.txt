@@ -1,0 +1,190 @@
+EXERCISE 06: Filter - DETAILED EXPLANATION
+=====================================
+
+=== PART 1: LIST COMPREHENSIONS ===
+
+What is a list comprehension?
+A short way to create a new list from an existing list.
+
+Normal way (loop):
+    result = []
+    for item in [1, 2, 3, 4]:
+        if item > 2:
+            result.append(item)
+    # result = [3, 4]
+
+List comprehension way (one line):
+    result = [item for item in [1, 2, 3, 4] if item > 2]
+    # result = [3, 4]
+
+Syntax:
+    [expression for item in iterable if condition]
+
+    expression  = what to keep (usually just the item)
+    item        = variable name for each element
+    iterable    = list, tuple, string, etc.
+    condition   = filter (optional)
+
+Examples:
+    1. [x for x in [1, 2, 3]]           → [1, 2, 3]  (copy all)
+    2. [x*2 for x in [1, 2, 3]]         → [2, 4, 6]  (double each)
+    3. [x for x in [1, 2, 3, 4] if x > 2] → [3, 4]  (filter > 2)
+
+
+=== PART 2: LAMBDA FUNCTIONS ===
+
+What is lambda?
+A small anonymous function (no name needed).
+
+Regular function:
+    def add(a, b):
+        return a + b
+
+    result = add(2, 3)  # 5
+
+Lambda version:
+    add = lambda a, b: a + b
+
+    result = add(2, 3)  # 5
+
+Syntax:
+    lambda arguments: expression
+
+    arguments  = input parameters
+    expression = what to return (no 'return' keyword!)
+
+Examples:
+    1. lambda x: x * 2           → doubles x
+    2. lambda x: x > 5           → checks if x > 5
+    3. lambda x, y: x + y        → adds x and y
+    4. lambda word: len(word) > 4 → checks if word length > 4
+
+When to use lambda?
+- Short, simple functions
+- Used once (no need to name it)
+- Passed as argument to another function
+
+
+=== PART 3: THE FILTER PATTERN ===
+
+What does filtering mean?
+Keep only items that pass a test, throw away the rest.
+
+Example with numbers:
+    numbers = [1, 2, 3, 4, 5, 6]
+    # Keep only even numbers
+
+    Test each number:
+    1 → 1%2==0? False → SKIP
+    2 → 2%2==0? True  → KEEP
+    3 → 3%2==0? False → SKIP
+    4 → 4%2==0? True  → KEEP
+    5 → 5%2==0? False → SKIP
+    6 → 6%2==0? True  → KEEP
+
+    Result: [2, 4, 6]
+
+
+=== PART 4: FT_FILTER FUNCTION ===
+
+Our implementation:
+    def ft_filter(function, iterable):
+        if function is None:
+            return [item for item in iterable if item]
+        else:
+            return [item for item in iterable if function(item)]
+
+Two cases:
+
+CASE 1: function is None
+    Keep only "truthy" values
+
+    Truthy = not False, not 0, not None, not empty
+
+    Example:
+        ft_filter(None, [0, 1, 2, False, "", "hi"])
+
+        Check each:
+        0     → falsy → skip
+        1     → truthy → keep
+        2     → truthy → keep
+        False → falsy → skip
+        ""    → falsy → skip
+        "hi"  → truthy → keep
+
+        Result: [1, 2, "hi"]
+
+CASE 2: function exists
+    Apply function to each item, keep if True
+
+    Example:
+        ft_filter(lambda x: x > 3, [1, 2, 3, 4, 5])
+
+        Check each:
+        1 → function(1) → 1>3? False → skip
+        2 → function(2) → 2>3? False → skip
+        3 → function(3) → 3>3? False → skip
+        4 → function(4) → 4>3? True → keep
+        5 → function(5) → 5>3? True → keep
+
+        Result: [4, 5]
+
+
+=== PART 5: FILTERSTRING.PY ===
+
+Goal: Filter words by length
+
+Example walkthrough:
+    Input: "Hello the World amazing" and 4
+
+    STEP 1: Split text into words
+        text.split() → ['Hello', 'the', 'World', 'amazing']
+
+    STEP 2: Create lambda function
+        lambda word: len(word) > 4
+        This checks: is word length greater than 4?
+
+    STEP 3: Apply ft_filter
+        ft_filter(lambda word: len(word) > 4, words)
+
+        Check each word:
+        'Hello'   → len=5 → 5>4? True  → KEEP
+        'the'     → len=3 → 3>4? False → SKIP
+        'World'   → len=5 → 5>4? True  → KEEP
+        'amazing' → len=7 → 7>4? True  → KEEP
+
+    STEP 4: Result
+        ['Hello', 'World', 'amazing']
+
+
+=== KEY TAKEAWAYS ===
+
+1. List comprehension = short way to make lists
+   [item for item in list if condition]
+
+2. Lambda = tiny unnamed function
+   lambda x: x > 5
+
+3. Filter = keep items that pass a test
+   ft_filter(test_function, items)
+
+4. They work together:
+   ft_filter(lambda x: x > 5, [1, 5, 10, 15])
+   → [10, 15]
+
+
+=== PRACTICE ===
+
+Try to understand these:
+
+1. ft_filter(lambda x: x < 10, [5, 10, 15, 20])
+   Answer: [5] (only 5 is less than 10)
+
+2. ft_filter(lambda w: 'a' in w, ['cat', 'dog', 'bat'])
+   Answer: ['cat', 'bat'] (have letter 'a')
+
+3. ft_filter(None, [1, 0, True, False, ""])
+   Answer: [1, True] (truthy values)
+
+4. ft_filter(lambda s: s.startswith('H'), ['Hello', 'World', 'Hi'])
+   Answer: ['Hello', 'Hi'] (start with 'H')

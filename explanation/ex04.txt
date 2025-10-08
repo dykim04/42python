@@ -1,0 +1,66 @@
+EXERCISE 04: The Even and the Odd
+=====================================
+
+GOAL:
+- Take a number from command line and check if it's even or odd
+- Handle different argument cases (none, one, multiple)
+- Validate that input is an integer
+- Print appropriate error messages
+
+MAIN CONCEPT:
+- Command line arguments with sys.argv
+- Try-except error handling
+- Type conversion and validation
+- Modulo operator (%) to check even/odd
+- Conditional logic for different cases
+
+CODE BREAKDOWN:
+
+1. import sys
+   - Get command line arguments
+
+2. sys.argv
+   - List of command line arguments
+   - sys.argv[0] = script name ("whatis.py")
+   - sys.argv[1] = first argument
+   - sys.argv[2] = second argument, etc.
+
+3. if len(sys.argv) == 1:
+   - No arguments provided
+   - Do nothing (pass)
+
+4. elif len(sys.argv) > 2:
+   - More than one argument
+   - Print: "AssertionError: more than one argument is provided"
+
+5. else:  # Exactly one argument
+   - Process the single argument
+
+6. try-except block:
+   try:
+       number = int(sys.argv[1])
+   except ValueError:
+       print("AssertionError: argument is not an integer")
+
+   - try: attempt to convert string to integer
+   - If conversion fails → ValueError exception
+   - except: catch error and print message
+
+7. Modulo operator (%):
+   if number % 2 == 0:
+       print("I'm Even.")
+   else:
+       print("I'm Odd.")
+
+   - % = remainder after division
+   - 14 % 2 = 0 → Even
+   - 13 % 2 = 1 → Odd
+   - Works with negative numbers: -5 % 2 = 1 → Odd
+
+EXPECTED OUTPUT:
+python whatis.py 14     → I'm Even.
+python whatis.py -5     → I'm Odd.
+python whatis.py        → (nothing)
+python whatis.py 0      → I'm Even.
+python whatis.py Hi!    → AssertionError: argument is not an integer
+python whatis.py 13 5   → AssertionError: more than one argument is provided

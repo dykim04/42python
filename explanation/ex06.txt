@@ -1,0 +1,97 @@
+EXERCISE 06: Filter
+=====================================
+
+TWO PARTS:
+Part 1: Recreate filter() function
+Part 2: Filter words by length using lambda
+
+GOAL:
+- Part 1: Create ft_filter() that works like Python's filter()
+- Part 2: Program that filters words longer than N characters
+- Must use list comprehensions (required!)
+- Must use lambda (required!)
+- Cannot use built-in filter()
+
+MAIN CONCEPT:
+- List comprehensions
+- Lambda functions (anonymous functions)
+- Filter pattern (selecting items based on condition)
+- Function as parameter (higher-order functions)
+- Iterables and iterators
+
+CODE BREAKDOWN:
+
+PART 1: ft_filter() function
+
+1. Function signature:
+   def ft_filter(function, iterable):
+       """Same docstring as built-in filter"""
+
+2. List comprehension with condition:
+   if function is None:
+       return [item for item in iterable if item]
+   else:
+       return [item for item in iterable if function(item)]
+
+3. List comprehension syntax:
+   [item for item in iterable if condition]
+   - Goes through each item in iterable
+   - Keeps only items where condition is True
+
+4. Two cases:
+   - function is None: return truthy values only
+   - function exists: apply function to filter
+
+   Example:
+   ft_filter(None, [0, 1, 2, False, True, ""])
+   → [1, 2, True]  (only truthy values)
+
+   ft_filter(lambda x: x > 2, [1, 2, 3, 4])
+   → [3, 4]  (only values > 2)
+
+PART 2: filterstring.py
+
+1. Lambda function:
+   lambda word: len(word) > min_length
+
+   - Lambda = anonymous (unnamed) function
+   - Syntax: lambda argument: return_value
+   - Same as:
+     def check_length(word):
+         return len(word) > min_length
+
+2. How it works:
+   text = "Hello the World"
+   words = text.split()  # ['Hello', 'the', 'World']
+
+   filtered = ft_filter(lambda word: len(word) > 4, words)
+   # 'Hello' → len=5 → 5>4 → True → keep
+   # 'the'   → len=3 → 3>4 → False → skip
+   # 'World' → len=5 → 5>4 → True → keep
+   # Result: ['Hello', 'World']
+
+3. Argument validation:
+   - Must have exactly 2 arguments
+   - First must be string
+   - Second must be convertible to integer
+   - Otherwise: AssertionError
+
+4. text.split():
+   - Splits string by whitespace
+   - "Hello the World".split() → ['Hello', 'the', 'World']
+
+KEY CONCEPTS:
+- List comprehensions: concise way to create lists
+- Lambda: small anonymous functions
+- Filter pattern: selecting items by condition
+- Higher-order functions: functions that take functions
+
+EXPECTED OUTPUT:
+python filterstring.py 'Hello the World' 4
+['Hello', 'World']
+
+python filterstring.py 'Hello the World' 99
+[]
+
+python filterstring.py 3 'Hello the World'
+AssertionError: the arguments are bad

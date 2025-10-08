@@ -1,0 +1,63 @@
+EXERCISE 03: NULL not found
+=====================================
+
+GOAL:
+- Identify and print different types of "NULL" or "falsy" values in Python
+- Return 0 for success (found NULL type), 1 for error (not NULL type)
+- Detect 5 types: None, NaN, 0, empty string, False
+
+MAIN CONCEPT:
+- Python's different "empty" or "null-like" values
+- Type checking with proper order (bool before int matters!)
+- Identity check (is) vs equality check (==)
+- NaN special behavior (not equal to itself)
+- Return codes (0=success, 1=error - Unix convention)
+
+CODE BREAKDOWN:
+
+1. import math
+   - Needed for math.isnan() to detect NaN
+   - NaN can't be checked with == (it's not equal to itself!)
+
+2. if object is None:
+   - Uses 'is' (identity check) not '==' (equality check)
+   - 'is' checks if it's the exact same object in memory
+   - None is a singleton in Python
+
+3. elif obj_type == float and math.isnan(object):
+   - Check type first (must be float)
+   - Then use math.isnan() to verify it's NaN
+   - Why? float("NaN") == float("NaN") returns False!
+
+4. elif obj_type == int and object == 0:
+   - Check for integer zero
+   - Type check is important: False == 0 is True in Python!
+
+5. elif obj_type == str and object == "":
+   - Empty string check
+   - Only prints type, not value (empty string shows nothing)
+
+6. elif obj_type == bool and object is False:
+   - MUST check bool AFTER checking int!
+   - bool is subclass of int in Python
+   - False has value 0, True has value 1
+   - Use 'is False' for identity check
+
+7. Return values:
+   - return 0 = found a NULL type (success)
+   - return 1 = not a NULL type (error)
+
+KEY CONCEPTS:
+- Order matters: check bool after int (False == 0)
+- NaN is special: can't use == to compare
+- 'is' vs '==': identity vs equality
+- Type hierarchy: bool is subclass of int
+
+EXPECTED OUTPUT:
+Nothing: None <class 'NoneType'>
+Cheese: nan <class 'float'>
+Zero: 0 <class 'int'>
+Empty: <class 'str'>
+Fake: False <class 'bool'>
+Type not Found
+1
