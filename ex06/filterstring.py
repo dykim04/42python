@@ -1,43 +1,77 @@
 import sys
-from ft_filter import ft_filter
+
+
+def ft_filter(function, iterable):
+    """filter(function or None, iterable) --> filter object
+
+Return an iterator yielding those items of iterable for which function(item)
+is true. If function is None, return the items that are true."""
+    if function is None:
+        return [item for item in iterable if item]
+    else:
+        return [item for item in iterable if function(item)]
+
+
+def validate_arguments():
+    """
+    Validate command line arguments.
+
+    Returns:
+        tuple: (string, integer) if validation successful
+
+    Raises:
+        AssertionError: If arguments are invalid
+    """
+    if len(sys.argv) != 3:
+        raise AssertionError("the arguments are bad")
+
+    string_arg = sys.argv[1]
+    number_arg = sys.argv[2]
+
+    if not isinstance(string_arg, str):
+        raise AssertionError("the arguments are bad")
+
+    try:
+        N = int(number_arg)
+    except ValueError:
+        raise AssertionError("the arguments are bad")
+
+    return string_arg, N
+
+
+def filter_words_by_length(text, min_length):
+    """
+    Filter words from text that have length greater than min_length.
+
+    Args:
+        text (str): Input string containing words separated by spaces
+        min_length (int): Minimum length threshold
+
+    Returns:
+        list: List of words with length > min_length
+    """
+    words = text.split()
+
+    filtered_words = ft_filter((lambda word: len(word) > min_length), words)
+
+    return filtered_words
 
 
 def main():
     """
-    Filter words from a string based on length.
-    Takes 2 arguments: string and minimum length.
+    Main function that processes command line arguments and filters words.
     """
     try:
-        # Check if we have exactly 2 arguments
-        if len(sys.argv) != 3:
-            raise AssertionError("the arguments are bad")
+        string_arg, N = validate_arguments()
 
-        # Get arguments
-        text = sys.argv[1]
-        min_length = sys.argv[2]
+        result = filter_words_by_length(string_arg, N)
 
-        # Validate: first must be string, second must be integer
-        if not isinstance(text, str):
-            raise AssertionError("the arguments are bad")
-
-        # Try to convert second argument to integer
-        try:
-            min_length = int(min_length)
-        except ValueError:
-            raise AssertionError("the arguments are bad")
-
-        # Split text into words
-        words = text.split()
-
-        # Filter words using ft_filter and lambda
-        # Lambda: anonymous function that checks if word length > min_length
-        filtered_words = ft_filter(lambda word: len(word) > min_length, words)
-
-        # Print result
-        print(filtered_words)
+        print(result)
 
     except AssertionError as e:
         print(f"AssertionError: {e}")
+    except Exception:
+        print("AssertionError: the arguments are bad")
 
 
 if __name__ == "__main__":
